@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schema.tauri.app/v2/2",
+  "productName": "猫 meme 创作室",
+  "version": "0.1.0",
+  "identifier": "com.catmeme.studio",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "title": "猫 meme 创作室",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 900,
+        "minHeight": 600
+      }
+    ],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.ico"],
+    "windows": {
+      "certificateThumbprint": null,
+      "digestAlgorithm": "sha256",
+      "timestampUrl": ""
+    },
+    "longDescription": "面向猫 meme 类视频的轻量创作工具，集成模板、背景、字体与一键导出。",
+    "shortDescription": "猫 meme 视频创作室",
+    "macOS": {
+      "entitlements": null,
+      "exceptionDomain": "",
+      "frameworks": [],
+      "providerShortName": null,
+      "signingIdentity": null
+    },
+    "resources": [
+      "bin/ffmpeg.exe",
+      "bin/ffprobe.exe"
+    ],
+    "externalBin": [],
+    "copyright": "",
+    "category": "Video"
+  },
+  "plugins": {
+    "fs": {}
+  }
+}

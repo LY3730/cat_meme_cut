@@ -1,0 +1,26 @@
+[package]
+name = "cat-meme-studio"
+version = "0.1.0"
+description = "猫 meme 视频创作室"
+authors = ["you"]
+edition = "2021"
+
+[lib]
+name = "cat_meme_studio_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+base64 = "0.21"
+rfd = "0.14"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
